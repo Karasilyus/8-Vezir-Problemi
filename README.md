@@ -2,7 +2,7 @@
 
 ## 📋 Proje Hakkında
 
-Bu proje, **klasik bilgisayar bilimi problemi** olan **8 Vezir Problemi**'ni **Genetik Algoritma** kullanarak çözen bir Python uygulamasıdır. Proje, üniversite ders kapsamında yapay zeka ve evolüsyonel algoritmalar konusunu uygulamalı olarak anlatmak için geliştirilmiştir.
+Bu proje, **klasik bilgisayar bilimi problemi** olan **8 Vezir Problemi**'ni **Genetik Algoritma** kullanarak çözen bir Python uygulamasıdır. Proje, üniversite ders kapsamında yapay zeka ve Genetik algoritmalar konusunu uygulamalı olarak anlatmak için geliştirilmiştir.
 
 ## 🎯 Problemin Tanımı
 
@@ -111,4 +111,4 @@ Bu proje eğitim amaçlı kullanılabilir.
 
 **Yapım:** Mustafa Efe Aydın  
 **Tarih:** 2026  
-**Ders:** Yapay Zeka / Evrimsel Algoritmalar
+**Ders:** Yapay Zeka / Genetik Algoritmalar
