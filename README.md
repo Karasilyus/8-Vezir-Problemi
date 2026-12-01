@@ -58,6 +58,171 @@ Genetik Algoritma, doğadaki evrim sürecinden ilham alan bir meta-sezgisel aram
 - İki işlem: Swap (yer değiştirme) veya Insert (yerleştirme)
 - **Mutasyon Oranı:** %10
 
+## 📐 Matematiksel Çözüm Dokümanı
+
+Bu bölümde uygulamada kullanılan genetik algoritmanın matematiksel modeli ve
+operatörleri adım adım açıklanmaktadır.
+
+### 1. Kromozom Tanımı
+
+Her satır ve sütunda yalnızca bir vezir bulunduğundan, kromozom 1-8 arasındaki
+sayıların tekrarsız 8 elemanlı permütasyonu olarak tanımlanır:
+
+```text
+X = [x0, x1, x2, x3, x4, x5, x6, x7]
+xi ∈ {1, 2, 3, 4, 5, 6, 7, 8}
+```
+
+- `i` indeksi vezirin bulunduğu sütunu gösterir.
+- `xi` değeri aynı sütundaki vezirin satırını gösterir.
+- Permütasyon yapısı satır ve sütun çakışmalarını otomatik olarak engeller.
+
+Örnek kromozom:
+
+```text
+X = [4, 2, 7, 3, 6, 8, 1, 5]
+```
+
+Bu kromozoma karşılık gelen vezir koordinatları:
+
+```text
+(0,4), (1,2), (2,7), (3,3), (4,6), (5,8), (6,1), (7,5)
+```
+
+### 2. Çapraz Çakışma ve Ceza Fonksiyonu
+
+İki vezir `(i, xi)` ve `(j, xj)` yalnızca aşağıdaki koşul sağlandığında aynı
+çapraz üzerindedir:
+
+```text
+|i - j| = |xi - xj|
+```
+
+Çiftlerin çakışma göstergesi:
+
+```text
+c(i,j) = 1, |i - j| = |xi - xj| ise
+c(i,j) = 0, aksi halde
+```
+
+Toplam ceza fonksiyonu:
+
+```text
+C(X) = Σ(i=0→6) Σ(j=i+1→7) c(i,j)
+```
+
+8 vezirden oluşan toplam ikili çift sayısı:
+
+```text
+C(8,2) = 8 × 7 / 2 = 28
+```
+
+İsteğe bağlı uygunluk değeri `28 - C(X)` şeklinde tanımlanabilir. Hiçbir
+çapraz çakışma olmadığı durumda `C(X) = 0` elde edilir.
+
+### 3. Geçerli Çözümün Kontrolü
+
+Örnek olarak `X = [4, 2, 7, 3, 6, 8, 1, 5]` kromozomu alınırsa tüm çakışma
+kontrolleri şu şekilde değerlendirilir:
+
+```text
+|0-1| = 1 ≠ |4-2| = 2
+|0-2| = 2 ≠ |4-7| = 3
+|1-3| = 2 ≠ |2-3| = 1
+...
+```
+
+Tüm 28 çift için çapraz farklar eşit olmadığında:
+
+```text
+C(X) = 0
+```
+
+Bu sonuç, kromozomun geçerli bir 8 vezir çözümü olduğunu gösterir.
+
+### 4. Çaprazlama
+
+Uygulama iki ebeveynden en az bir permütasyon bölümünü koruyan ve kalan
+elemanları tekrarsız şekilde dolduran bir çaprazlama kullanır.
+
+İki kesim noktası `a` ve `b` rastgele seçilir:
+
+```text
+0 ≤ a < b ≤ 7
+```
+
+İşlem:
+
+1. Birinci ebeveynden `[a:b]` aralığı çocuğa aktarılır.
+2. İkinci ebeveynde henüz kullanılmamış genler taranır.
+3. Boş konumlar bu genlerle soldan sağa doldurulur.
+
+Örnek:
+
+```text
+P1 = [1, 3, 5, 7, 2, 4, 6, 8]
+P2 = [8, 6, 4, 2, 7, 5, 3, 1]
+a = 2
+b = 5
+```
+
+Birinci ebeveynden sabitlenen bölüm:
+
+```text
+[_ , _ , 5, 7, 2, _ , _ , _]
+```
+
+İkinci ebeveynden kullanılmayan genler:
+
+```text
+[8, 6, 4, 3, 1]
+```
+
+Örnek çocuk:
+
+```text
+Çocuk = [8, 6, 5, 7, 2, 4, 3, 1]
+```
+
+### 5. Mutasyon
+
+Mutasyon olasılığı sağlandığında bireyde iki işlemden biri rastgele uygulanır.
+
+**Swap (yer değiştirme):**
+
+```text
+[1, 3, 5, 7, 2, 4, 6, 8]
+[1, 3, 2, 7, 5, 4, 6, 8]
+```
+
+**Insert (yerleştirme):**
+
+```text
+i. gen çıkarılır ve j. konuma eklenir.
+```
+
+Her iki işlem de kromozomu permütasyon olarak korur.
+
+### 6. Elitist Yer Değiştirme
+
+Yeni çocuk yalnızca kendi cezası mevcut popülasyonun en kötü bireyinden küçük
+veya eşit olduğunda popülasyona eklenir:
+
+```text
+C(Çocuk) ≤ C(Xkötü)  ⇒  Xkötü ← Çocuk
+```
+
+Bu kural iyi bireylerin rastgele işlemler sırasında kaybolmasını önler.
+
+### 7. Web ve Python Parametreleri
+
+| Parametre | Python varsayılanı | Web arayüzü sınırı |
+|-----------|--------------------|--------------------|
+| Popülasyon büyüklüğü | `10` | `2-100` |
+| Çaprazlama oranı | `0.60` | `%0-100` |
+| Mutasyon oranı | `0.10` | `%0-100` |
+| Maksimum iterasyon | `500` | `1-5000` |
+
 ## 🚀 Çalıştırma
 
 ### Gereksinimler
