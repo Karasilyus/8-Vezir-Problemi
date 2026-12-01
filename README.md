@@ -1,5 +1,24 @@
 # 8 Vezir Problemi - Genetik Algoritma Çözümü
 
+## Web uygulaması (Vercel)
+
+Proje, aynı genetik algoritmayı tarayıcıda görselleştiren statik bir web arayüzü içerir.
+Uygulamayı bilgisayarınızda açmak için `index.html` dosyasını tarayıcıda açmanız yeterlidir.
+Simülasyon tamamen tarayıcıda çalışır; sunucu, Python kurulumu veya ek paket gerekmez.
+Arayüzdeki **Algoritma Ayarları** bölümünden birey sayısı (2–100), çaprazlama ve mutasyon
+yüzdeleri (%0–100) ile maksimum iterasyon (1–5000) değiştirilebilir. Değerler yeni
+çalıştırmada uygulanır; mevcut denemenin parametreleri değiştirilmez.
+
+Vercel'e dağıtmak için:
+
+1. Projeyi bir GitHub deposuna gönderin ve Vercel'de **Add New Project** ile depoyu içe aktarın.
+2. **Framework Preset** olarak **Other** seçin.
+3. Build komutunu boş bırakın; **Output Directory** değerini `.` yapın.
+4. **Deploy** düğmesine basın.
+
+Vercel proje kökündeki `index.html`, `style.css` ve `app.js` dosyalarını statik olarak yayınlar.
+`8 vezir.py` dosyası, terminalde çalıştırılabilen özgün Python sürümü olarak korunmuştur.
+
 ## 📋 Proje Hakkında
 
 Bu proje, **klasik bilgisayar bilimi problemi** olan **8 Vezir Problemi**'ni **Genetik Algoritma** kullanarak çözen bir Python uygulamasıdır. Proje, üniversite ders kapsamında yapay zeka ve Genetik algoritmalar konusunu uygulamalı olarak anlatmak için geliştirilmiştir.
